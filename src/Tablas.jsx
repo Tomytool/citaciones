@@ -1,7 +1,12 @@
 import { useState, useMemo } from "react";
 import { useForm } from "react-hook-form";
 import { useQuery } from "@tanstack/react-query";
-import { AiFillCaretRight, AiFillCaretLeft } from "react-icons/ai";
+import {
+  AiFillCaretRight,
+  AiFillCaretLeft,
+  AiOutlineCalendar,
+} from "react-icons/ai";
+import { RevisionTecnicaModal } from "./components/RevisionTecnicaModal";
 import { fetchTipificaciones } from "./services/api";
 import {
   responsableFiltro,
@@ -11,12 +16,16 @@ import {
 import {
   flexRender,
   getCoreRowModel,
-  getFilteredRowModel,
-  getPaginationRowModel,
   useReactTable,
 } from "@tanstack/react-table";
 
+const PAGE_SIZE = 10;
+const EMPTY_DATA = [];
+
 export const Tablas = () => {
+  // Modal de consulta de Revisión Técnica
+  const [mostrarRevisionTecnica, setMostrarRevisionTecnica] = useState(false);
+
   // Estado local para los filtros de la "Consulta"
   const [params, setParams] = useState({
     responsable: "TODOS",
@@ -29,15 +38,16 @@ export const Tablas = () => {
     defaultValues: params,
   });
 
-  // Filtro global de la tabla
+  // Filtro global y paginación de la tabla
   const [filtroGlobal, setFiltroGlobal] = useState("");
+  const [pagination, setPagination] = useState({
+    pageIndex: 0,
+    pageSize: PAGE_SIZE,
+  });
 
   // TanStack Query: Gestión de datos del servidor
-  // qk-hierarchical-organization: ['tipificaciones']
-  // qk-include-dependencies: no aplica aquí ya que filtramos localmente los datos estáticos,
-  // pero si fuera una API real, incluiríamos params en la key.
   const {
-    data: todosLosDatos = [],
+    data: todosLosDatos = EMPTY_DATA,
     isLoading,
     isError,
   } = useQuery({
@@ -45,52 +55,82 @@ export const Tablas = () => {
     queryFn: fetchTipificaciones,
   });
 
-  // Lógica de filtrado (Memoizada para rendimiento)
-  // perf-select-transform: Podríamos usar select en useQuery, pero como el filtrado
-  // depende de un estado local 'params', lo hacemos aquí con useMemo.
+  // Lógica de filtrado y búsqueda global antes de paginar
   const datosFiltrados = useMemo(() => {
-    if (
+    const query = filtroGlobal.trim().toLowerCase();
+    const sinFiltrosSelect =
       params.responsable === "TODOS" &&
       params.servicio === "TODOS" &&
-      params.tipofiscalizacion === "TODOS"
-    ) {
+      params.tipofiscalizacion === "TODOS";
+
+    if (sinFiltrosSelect && !query) {
       return todosLosDatos;
     }
 
     return todosLosDatos.filter((item) => {
+      if (!sinFiltrosSelect) {
+        if (
+          (params.responsable !== "TODOS" &&
+            item.RESPONSABLE !== params.responsable) ||
+          (params.servicio !== "TODOS" && item.SERVICIO !== params.servicio) ||
+          (params.tipofiscalizacion !== "TODOS" &&
+            item.TIPOFISCALIZACION !== params.tipofiscalizacion)
+        ) {
+          return false;
+        }
+      }
+
+      if (!query) return true;
+
       return (
-        (params.responsable === "TODOS" ||
-          item.RESPONSABLE === params.responsable) &&
-        (params.servicio === "TODOS" || item.SERVICIO === params.servicio) &&
-        (params.tipofiscalizacion === "TODOS" ||
-          item.TIPOFISCALIZACION === params.tipofiscalizacion)
+        String(item.CODIGO ?? "").toLowerCase().includes(query) ||
+        String(item.RESPONSABLE ?? "").toLowerCase().includes(query) ||
+        String(item.SERVICIO ?? "").toLowerCase().includes(query) ||
+        String(item.TIPOFISCALIZACION ?? "").toLowerCase().includes(query) ||
+        String(item.TIPIFICACION ?? "").toLowerCase().includes(query) ||
+        String(item.DESCRIPCIONNORMA ?? "").toLowerCase().includes(query)
       );
     });
-  }, [todosLosDatos, params]);
+  }, [todosLosDatos, params, filtroGlobal]);
 
-  const columnas = [
-    { accessorKey: "CODIGO", header: "Codigo" },
-    { accessorKey: "RESPONSABLE", header: "Responsable" },
-    { accessorKey: "SERVICIO", header: "Servicio" },
-    { accessorKey: "TIPOFISCALIZACION", header: "Tipo Fiscalizacion" },
-    { accessorKey: "TIPIFICACION", header: "Tipificacion" },
-    { accessorKey: "DESCRIPCIONNORMA", header: "Descripcion Norma" },
-  ];
+  const pageCount = Math.max(
+    1,
+    Math.ceil(datosFiltrados.length / pagination.pageSize),
+  );
+
+  // Solo pasamos a TanStack Table los registros de la página actual
+  const datosPagina = useMemo(() => {
+    const start = pagination.pageIndex * pagination.pageSize;
+    return datosFiltrados.slice(start, start + pagination.pageSize);
+  }, [datosFiltrados, pagination.pageIndex, pagination.pageSize]);
+
+  const columnas = useMemo(
+    () => [
+      { accessorKey: "CODIGO", header: "Codigo" },
+      { accessorKey: "RESPONSABLE", header: "Responsable" },
+      { accessorKey: "SERVICIO", header: "Servicio" },
+      { accessorKey: "TIPOFISCALIZACION", header: "Tipo Fiscalizacion" },
+      { accessorKey: "TIPIFICACION", header: "Tipificacion" },
+      { accessorKey: "DESCRIPCIONNORMA", header: "Descripcion Norma" },
+    ],
+    [],
+  );
 
   const tabla = useReactTable({
     columns: columnas,
-    data: datosFiltrados,
+    data: datosPagina,
     getCoreRowModel: getCoreRowModel(),
-    getPaginationRowModel: getPaginationRowModel(),
-    getFilteredRowModel: getFilteredRowModel(),
+    manualPagination: true,
+    pageCount,
     state: {
-      globalFilter: filtroGlobal,
+      pagination,
     },
-    onGlobalFilterChange: setFiltroGlobal,
+    onPaginationChange: setPagination,
   });
 
   const onSubmit = (data) => {
     setParams(data);
+    setPagination((prev) => ({ ...prev, pageIndex: 0 }));
   };
 
   const handleReset = () => {
@@ -102,6 +142,7 @@ export const Tablas = () => {
     reset(defaultParams);
     setParams(defaultParams);
     setFiltroGlobal("");
+    setPagination((prev) => ({ ...prev, pageIndex: 0 }));
   };
 
   if (isError) {
@@ -121,7 +162,23 @@ export const Tablas = () => {
         <p className="text-slate-500 font-medium max-w-2xl mx-auto px-4">
           Tipificaciones de la División de Fiscalización de Transporte
         </p>
+        <div className="mt-5 flex justify-center">
+          <button
+            type="button"
+            onClick={() => setMostrarRevisionTecnica(true)}
+            className="inline-flex items-center gap-2.5 rounded-2xl bg-[#25362b] px-5 py-3 text-sm font-bold text-white shadow-md transition-all hover:bg-[#1a261e] hover:shadow-lg active:scale-[0.98]"
+          >
+            <AiOutlineCalendar size={18} />
+            Consultar Revisión Técnica
+          </button>
+        </div>
       </div>
+
+      {mostrarRevisionTecnica && (
+        <RevisionTecnicaModal
+          onClose={() => setMostrarRevisionTecnica(false)}
+        />
+      )}
 
       <form
         className="bg-gray-400 p-6 sm:p-8 md:p-10 rounded-3xl shadow-[0_8px_30px_rgb(0,0,0,0.04)] border border-slate-100 max-w-4xl mx-auto mb-12 transition-all duration-300 hover:shadow-[0_8px_30px_rgb(0,0,0,0.08)] relative overflow-hidden"
@@ -203,7 +260,10 @@ export const Tablas = () => {
               type="text"
               placeholder="Ej. Cuidado infantil, Racion..."
               value={filtroGlobal}
-              onChange={(e) => setFiltroGlobal(e.target.value)}
+              onChange={(e) => {
+                setFiltroGlobal(e.target.value);
+                setPagination((prev) => ({ ...prev, pageIndex: 0 }));
+              }}
               className="w-full px-4 py-3 border border-slate-200 rounded-xl focus:ring-2 focus:ring-[#25362b]/20 focus:border-[#25362b] text-slate-800 bg-slate-50 hover:bg-white transition-all outline-none placeholder:text-slate-400"
             />
           </div>

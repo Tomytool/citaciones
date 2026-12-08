@@ -1,15 +1,19 @@
-import datos from "../assets/tipificaciones.json";
-
 /**
- * Simula una llamada a API para obtener las tipificaciones.
- * Cumple con la práctica qk-array-structure al retornar los datos 
- * para ser consumidos por un query key de tipo array.
+ * Obtiene las tipificaciones desde public/tipificaciones.json.
+ * Evita empaquetar 7+ MB de JSON dentro del bundle de JavaScript.
  */
 export const fetchTipificaciones = async () => {
-  // Simulamos un pequeño retraso para ver los estados de carga
-  return new Promise((resolve) => {
-    setTimeout(() => {
-      resolve(datos);
-    }, 500);
-  });
+  const response = await fetch(`${import.meta.env.BASE_URL}tipificaciones.json`);
+  if (!response.ok) {
+    throw new Error(`Error al cargar tipificaciones (${response.status})`);
+  }
+  const data = await response.json();
+  return data.map((item) => ({
+    CODIGO: item.CODIGO,
+    RESPONSABLE: item.RESPONSABLE,
+    SERVICIO: item.SERVICIO,
+    TIPOFISCALIZACION: item.TIPOFISCALIZACION,
+    TIPIFICACION: item.TIPIFICACION,
+    DESCRIPCIONNORMA: item.DESCRIPCIONNORMA,
+  }));
 };
