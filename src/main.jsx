@@ -7,7 +7,9 @@ import { Tablas } from "./Tablas";
 const queryClient = new QueryClient({
   defaultOptions: {
     queries: {
-      staleTime: 1000 * 60 * 5, // 5 minutos de frescura por defecto
+      staleTime: Infinity, // Tablas relacionales estáticas inmutables durante la sesión
+      gcTime: 1000 * 60 * 60, // Retención en caché de 1 hora
+      refetchOnWindowFocus: false,
     },
   },
 });
