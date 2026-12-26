@@ -1,0 +1,347 @@
+﻿id_comuna,id_region,codigo_comuna,nombre_comuna
+1,1,15101,Arica
+2,1,15102,Camarones
+3,1,15201,Putre
+4,1,15202,General Lagos
+5,2,01101,Iquique
+6,2,01107,Alto Hospicio
+7,2,01401,Pozo Almonte
+8,2,01402,Camiña
+9,2,01403,Colchane
+10,2,01404,Huara
+11,2,01405,Pica
+12,3,02101,Antofagasta
+13,3,02102,Mejillones
+14,3,02103,Sierra Gorda
+15,3,02104,Taltal
+16,3,02201,Calama
+17,3,02202,Ollagüe
+18,3,02203,San Pedro de Atacama
+19,3,02301,Tocopilla
+20,3,02302,María Elena
+21,4,03101,Copiapó
+22,4,03102,Caldera
+23,4,03103,Tierra Amarilla
+24,4,03201,Chañaral
+25,4,03202,Diego de Almagro
+26,4,03301,Vallenar
+27,4,03302,Alto del Carmen
+28,4,03303,Freirina
+29,4,03304,Huasco
+30,5,04101,La Serena
+31,5,04102,Coquimbo
+32,5,04103,Andacollo
+33,5,04104,La Higuera
+34,5,04105,Paiguano
+35,5,04106,Vicuña
+36,5,04201,Illapel
+37,5,04202,Canela
+38,5,04203,Los Vilos
+39,5,04204,Salamanca
+40,5,04301,Ovalle
+41,5,04302,Combarbalá
+42,5,04303,Monte Patria
+43,5,04304,Punitaqui
+44,5,04305,Río Hurtado
+45,6,05101,Valparaíso
+46,6,05102,Casablanca
+47,6,05103,Concón
+48,6,05104,Juan Fernández
+49,6,05105,Puchuncaví
+50,6,05107,Quintero
+51,6,05109,Viña del Mar
+52,6,05201,Isla de Pascua
+53,6,05301,Los Andes
+54,6,05302,Calle Larga
+55,6,05303,Rinconada
+56,6,05304,San Esteban
+57,6,05401,La Ligua
+58,6,05402,Cabildo
+59,6,05403,Papudo
+60,6,05404,Petorca
+61,6,05405,Zapallar
+62,6,05501,Quillota
+63,6,05502,Calera
+64,6,05503,Hijuelas
+65,6,05504,La Cruz
+66,6,05506,Nogales
+67,6,05601,San Antonio
+68,6,05602,Algarrobo
+69,6,05603,Cartagena
+70,6,05604,El Quisco
+71,6,05605,El Tabo
+72,6,05606,Santo Domingo
+73,6,05701,San Felipe
+74,6,05702,Catemu
+75,6,05703,Llaillay
+76,6,05704,Panquehue
+77,6,05705,Putaendo
+78,6,05706,Santa María
+79,6,05801,Quilpué
+80,6,05802,Limache
+81,6,05803,Olmué
+82,6,05804,Villa Alemana
+83,7,13101,Santiago
+84,7,13102,Cerrillos
+85,7,13103,Cerro Navia
+86,7,13104,Conchalí
+87,7,13105,El Bosque
+88,7,13106,Estación Central
+89,7,13107,Huechuraba
+90,7,13108,Independencia
+91,7,13109,La Cisterna
+92,7,13110,La Florida
+93,7,13111,La Granja
+94,7,13112,La Pintana
+95,7,13113,La Reina
+96,7,13114,Las Condes
+97,7,13115,Lo Barnechea
+98,7,13116,Lo Espejo
+99,7,13117,Lo Prado
+100,7,13118,Macul
+101,7,13119,Maipú
+102,7,13120,Ñuñoa
+103,7,13121,Pedro Aguirre Cerda
+104,7,13122,Peñalolén
+105,7,13123,Providencia
+106,7,13124,Pudahuel
+107,7,13125,Quilicura
+108,7,13126,Quinta Normal
+109,7,13127,Recoleta
+110,7,13128,Renca
+111,7,13129,San Joaquín
+112,7,13130,San Miguel
+113,7,13131,San Ramón
+114,7,13132,Vitacura
+115,7,13201,Puente Alto
+116,7,13202,Pirque
+117,7,13203,San José de Maipo
+118,7,13301,Colina
+119,7,13302,Lampa
+120,7,13303,Tiltil
+121,7,13401,San Bernardo
+122,7,13402,Buin
+123,7,13403,Calera de Tango
+124,7,13404,Paine
+125,7,13501,Melipilla
+126,7,13502,Alhué
+127,7,13503,Curacaví
+128,7,13504,María Pinto
+129,7,13505,San Pedro
+130,7,13601,Talagante
+131,7,13602,El Monte
+132,7,13603,Isla de Maipo
+133,7,13604,Padre Hurtado
+134,7,13605,Peñaflor
+135,8,06101,Rancagua
+136,8,06102,Codegua
+137,8,06103,Coinco
+138,8,06104,Coltauco
+139,8,06105,Doñihue
+140,8,06106,Graneros
+141,8,06107,Las Cabras
+142,8,06108,Machalí
+143,8,06109,Malloa
+144,8,06110,Mostazal
+145,8,06111,Olivar
+146,8,06112,Peumo
+147,8,06113,Pichidegua
+148,8,06114,Quinta de Tilcoco
+149,8,06115,Rengo
+150,8,06116,Requínoa
+151,8,06117,San Vicente
+152,8,06201,Pichilemu
+153,8,06202,La Estrella
+154,8,06203,Litueche
+155,8,06204,Marchihue
+156,8,06205,Navidad
+157,8,06206,Paredones
+158,8,06301,San Fernando
+159,8,06302,Chépica
+160,8,06303,Chimbarongo
+161,8,06304,Lolol
+162,8,06305,Nancagua
+163,8,06306,Palmilla
+164,8,06307,Peralillo
+165,8,06308,Placilla
+166,8,06309,Pumanque
+167,8,06310,Santa Cruz
+168,9,07101,Talca
+169,9,07102,Constitución
+170,9,07103,Curepto
+171,9,07104,Empedrado
+172,9,07105,Maule
+173,9,07106,Pelarco
+174,9,07107,Pencahue
+175,9,07108,Río Claro
+176,9,07109,San Clemente
+177,9,07110,San Rafael
+178,9,07201,Cauquenes
+179,9,07202,Chanco
+180,9,07203,Pelluhue
+181,9,07301,Curicó
+182,9,07302,Hualañé
+183,9,07303,Licantén
+184,9,07304,Molina
+185,9,07305,Rauco
+186,9,07306,Romeral
+187,9,07307,Sagrada Familia
+188,9,07308,Teno
+189,9,07309,Vichuquén
+190,9,07401,Linares
+191,9,07402,Colbún
+192,9,07403,Longaví
+193,9,07404,Parral
+194,9,07405,Retiro
+195,9,07406,San Javier
+196,9,07407,Villa Alegre
+197,9,07408,Yerbas Buenas
+198,10,16101,Chillán
+199,10,16102,Bulnes
+200,10,16103,Chillán Viejo
+201,10,16104,El Carmen
+202,10,16105,Pemuco
+203,10,16106,Pinto
+204,10,16107,Quillón
+205,10,16108,San Ignacio
+206,10,16109,Yungay
+207,10,16201,Quirihue
+208,10,16202,Cobquecura
+209,10,16203,Coelemu
+210,10,16204,Ninhue
+211,10,16205,Portezuelo
+212,10,16206,Ránquil
+213,10,16207,Treguaco
+214,10,16301,San Carlos
+215,10,16302,Coihueco
+216,10,16303,Ñiquén
+217,10,16304,San Fabián
+218,10,16305,San Nicolás
+219,11,08101,Concepción
+220,11,08102,Coronel
+221,11,08103,Chiguayante
+222,11,08104,Florida
+223,11,08105,Hualqui
+224,11,08106,Lota
+225,11,08107,Penco
+226,11,08108,San Pedro de la Paz
+227,11,08109,Santa Juana
+228,11,08110,Talcahuano
+229,11,08111,Tomé
+230,11,08112,Hualpén
+231,11,08201,Lebu
+232,11,08202,Arauco
+233,11,08203,Cañete
+234,11,08204,Contulmo
+235,11,08205,Curanilahue
+236,11,08206,Los Álamos
+237,11,08207,Tirúa
+238,11,08301,Los Ángeles
+239,11,08302,Antuco
+240,11,08303,Cabrero
+241,11,08304,Laja
+242,11,08305,Mulchén
+243,11,08306,Nacimiento
+244,11,08307,Negrete
+245,11,08308,Quilaco
+246,11,08309,Quilleco
+247,11,08310,San Rosendo
+248,11,08311,Santa Bárbara
+249,11,08312,Tucapel
+250,11,08313,Yumbel
+251,11,08314,Alto Biobío
+252,12,09101,Temuco
+253,12,09102,Carahue
+254,12,09103,Cunco
+255,12,09104,Curarrehue
+256,12,09105,Freire
+257,12,09106,Galvarino
+258,12,09107,Gorbea
+259,12,09108,Lautaro
+260,12,09109,Loncoche
+261,12,09110,Melipeuco
+262,12,09111,Nueva Imperial
+263,12,09112,Padre las Casas
+264,12,09113,Perquenco
+265,12,09114,Pitrufquén
+266,12,09115,Pucón
+267,12,09116,Saavedra
+268,12,09117,Teodoro Schmidt
+269,12,09118,Toltén
+270,12,09119,Vilcún
+271,12,09120,Villarrica
+272,12,09121,Cholchol
+273,12,09201,Angol
+274,12,09202,Collipulli
+275,12,09203,Curacautín
+276,12,09204,Ercilla
+277,12,09205,Lonquimay
+278,12,09206,Los Sauces
+279,12,09207,Lumaco
+280,12,09208,Purén
+281,12,09209,Renaico
+282,12,09210,Traiguén
+283,12,09211,Victoria
+284,13,14101,Valdivia
+285,13,14102,Corral
+286,13,14103,Lanco
+287,13,14104,Los Lagos
+288,13,14105,Máfil
+289,13,14106,Mariquina
+290,13,14107,Paillaco
+291,13,14108,Panguipulli
+292,13,14201,La Unión
+293,13,14202,Futrono
+294,13,14203,Lago Ranco
+295,13,14204,Río Bueno
+296,14,10101,Puerto Montt
+297,14,10102,Calbuco
+298,14,10103,Cochamó
+299,14,10104,Fresia
+300,14,10105,Frutillar
+301,14,10106,Los Muermos
+302,14,10107,Llanquihue
+303,14,10108,Maullín
+304,14,10109,Puerto Varas
+305,14,10201,Castro
+306,14,10202,Ancud
+307,14,10203,Chonchi
+308,14,10204,Curaco de Vélez
+309,14,10205,Dalcahue
+310,14,10206,Puqueldón
+311,14,10207,Queilén
+312,14,10208,Quellón
+313,14,10209,Quemchi
+314,14,10210,Quinchao
+315,14,10301,Osorno
+316,14,10302,Puerto Octay
+317,14,10303,Purranque
+318,14,10304,Puyehue
+319,14,10305,Río Negro
+320,14,10306,San Juan de la Costa
+321,14,10307,San Pablo
+322,14,10401,Chaitén
+323,14,10402,Futaleufú
+324,14,10403,Hualaihué
+325,14,10404,Palena
+326,15,11101,Coyhaique
+327,15,11102,Lago Verde
+328,15,11201,Aysén
+329,15,11202,Cisnes
+330,15,11203,Guaitecas
+331,15,11301,Cochrane
+332,15,11302,O'Higgins
+333,15,11303,Tortel
+334,15,11401,Chile Chico
+335,15,11402,Río Ibáñez
+336,16,12101,Punta Arenas
+337,16,12102,Laguna Blanca
+338,16,12103,Río Verde
+339,16,12104,San Gregorio
+340,16,12201,Cabo de Hornos
+341,16,12202,Antártica
+342,16,12301,Porvenir
+343,16,12302,Primavera
+344,16,12303,Timaukel
+345,16,12401,Natales
+346,16,12402,Torres del Paine
